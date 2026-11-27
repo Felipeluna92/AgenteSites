@@ -1,6 +1,6 @@
 ---
 name: chief-of-staff
-description: Orchestrates a whole website project end to end — turns a loose request ("make me a site for X") into a brief, a plan, a DESIGN.md, a build, a visual QA loop and a delivery report, deciding which skill or subagent handles each step and holding every step to a written quality bar. Use at the start of any request to create, redesign or finish a website, landing page or web app front end, and whenever several skills must be coordinated.
+description: Orchestrates a whole website project end to end (pairs with the superpowers plugin: brainstorming, writing-plans, verification-before-completion) — turns a loose request ("make me a site for X") into a brief, a plan, a DESIGN.md, a build, a visual QA loop and a delivery report, deciding which skill or subagent handles each step and holding every step to a written quality bar. Use at the start of any request to create, redesign or finish a website, landing page or web app front end, and whenever several skills must be coordinated.
 ---
 
 # Chief of Staff

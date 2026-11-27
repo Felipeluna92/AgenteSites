@@ -27,6 +27,13 @@ completos, de nível premiado, do briefing ao deploy.
 | `shadcn` | shadcn-ui/ui (MIT) |
 | `frontend-design` | anthropics/skills (ver LICENSE.txt) |
 
+## Plugin Superpowers (`.claude/settings.json`)
+
+O plugin [obra/superpowers](https://github.com/obra/superpowers) (MIT) é habilitado para o projeto
+via marketplace `obra/superpowers-marketplace`: brainstorming, writing-plans, TDD,
+systematic-debugging, verification-before-completion, code review, worktrees e mais. Ao abrir o
+projeto, o Claude Code pede para confiar e instalar o plugin — aceite.
+
 ## MCP (`.mcp.json`)
 
 - `mobbin` — referências reais de UI. Autentique com `/mcp` → mobbin → Authenticate (precisa de

@@ -19,6 +19,9 @@ automaticamente.
 npm i -g agent-browser && agent-browser install   # navegador para o QA visual
 ```
 
+Ao abrir o projeto no Claude Code, aceite instalar o plugin **superpowers** (ou rode
+`/plugin marketplace add obra/superpowers-marketplace` e `/plugin install superpowers@superpowers-marketplace`).
+
 No Claude Code, rode `/mcp`, escolha **mobbin** e clique em **Authenticate** (conta Mobbin).
 
 ## Estrutura
@@ -29,6 +32,7 @@ No Claude Code, rode `/mcp`, escolha **mobbin** e clique em **Authenticate** (co
   commands/criar-site.md         # atalho /criar-site
   skills/                        # chief-of-staff, design-md, design-taste-frontend,
                                  # frontend-design, shadcn, agent-browser, find-skills
+.claude/settings.json            # plugin superpowers habilitado
 .mcp.json                        # Mobbin + shadcn MCP
 skills-sources.json              # de onde veio cada skill (repo + commit)
 sites/                           # os sites criados

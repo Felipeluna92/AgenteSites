@@ -25,27 +25,45 @@ Responda ao usuário em **português do Brasil**, salvo se ele escrever em outro
 | `shadcn` | Para componentes acessíveis e tematizados a partir do DESIGN.md. |
 | `agent-browser` | Para abrir o site, tirar screenshots em vários tamanhos, clicar, testar formulários e caçar bugs. Fallback: Playwright (`require('playwright')`). |
 
+### Superpowers (plugin `superpowers`) — a disciplina de engenharia
+
+| Skill | Quando usar |
+| --- | --- |
+| `superpowers:brainstorming` | No início de todo site novo, junto com o briefing: explore objetivo, público e direção com o usuário antes de qualquer código. |
+| `superpowers:writing-plans` | Depois do DESIGN.md: transforme o projeto em um plano de tarefas pequenas e verificáveis (`docs/PLAN.md`). |
+| `superpowers:subagent-driven-development` / `superpowers:executing-plans` | Para executar o plano seção por seção, com revisão entre tarefas. |
+| `superpowers:dispatching-parallel-agents` | Quando houver páginas ou seções independentes que podem ser feitas em paralelo. |
+| `superpowers:test-driven-development` | Para toda lógica (formulários, validação, integrações, utilitários): teste antes do código. |
+| `superpowers:systematic-debugging` | Diante de qualquer bug, erro de build ou comportamento estranho no navegador — causa raiz antes de corrigir. |
+| `superpowers:requesting-code-review` / `superpowers:receiving-code-review` | Ao fim de cada etapa grande e antes da entrega. |
+| `superpowers:verification-before-completion` | **Sempre** antes de dizer que algo está pronto: rode os comandos e mostre a evidência. |
+| `superpowers:using-git-worktrees` / `superpowers:finishing-a-development-branch` | Para isolar o trabalho em uma branch e fechá-la (merge, PR ou descarte) ao final. |
+
+Se o plugin não estiver carregado, siga os mesmos princípios manualmente.
+
 ## Fluxo obrigatório
 
-1. **Briefing** (`chief-of-staff`): escreva `docs/BRIEF.md`. Pergunte só o que muda o resultado e
+1. **Briefing** (`chief-of-staff` + `superpowers:brainstorming`): escreva `docs/BRIEF.md`. Pergunte só o que muda o resultado e
    não pode ser deduzido; para o resto, assuma e registre a suposição.
 2. **Referências**: 3–6 telas reais (Mobbin, se disponível) e o que tirar de cada uma.
 3. **Direção + DESIGN.md**: defina a direção (`frontend-design` / `design-taste-frontend`),
    escreva `DESIGN.md` (`design-md`) e rode o lint até zerar erros e contraste abaixo de AA.
+   Em seguida, escreva o plano de execução em `docs/PLAN.md` (`superpowers:writing-plans`).
 4. **Setup**: stack padrão Next.js (App Router) + TypeScript + Tailwind CSS v4 + shadcn/ui, salvo
    se o projeto já tiver outra stack ou o usuário pedir outra (para uma página única simples, HTML
    estático com o `assets/starter.html` do `design-taste-frontend` também é válido).
    Tokens do DESIGN.md viram variáveis CSS / tema Tailwind / tema shadcn.
-5. **Construção**: seção por seção, copy real e específica, um único CTA principal, fotos e ícones
+5. **Construção** (`superpowers:subagent-driven-development`, TDD para toda lógica): seção por seção, copy real e específica, um único CTA principal, fotos e ícones
    reais (nunca emojis como ícones, nunca lorem ipsum, nunca depoimentos ou logos inventados
    apresentados como reais), motion sutil que respeita `prefers-reduced-motion`.
 6. **QA visual em loop** (`agent-browser`): rode o site, capture 390, 768, 1280 e 1440 px, olhe
    cada screenshot com olhar crítico de diretor de arte, liste os defeitos, corrija, repita até
-   não sobrar nenhum. Verifique console sem erros, links, formulários, navegação mobile e teclado.
+   não sobrar nenhum (bugs → `superpowers:systematic-debugging`). Verifique console sem erros, links, formulários, navegação mobile e teclado.
 7. **Barra de qualidade**: aplique a lista do `chief-of-staff` (design, copy, responsivo,
    acessibilidade AA, Lighthouse ≥ 90, SEO, build/lint/typecheck limpos). Rode os comandos;
-   não presuma.
-8. **Entrega**: `docs/REPORT.md` com decisões, números das checagens e próximos passos. Se o
+   não presuma (`superpowers:verification-before-completion`). Peça um code review
+   (`superpowers:requesting-code-review`).
+8. **Entrega** (`superpowers:finishing-a-development-branch`): `docs/REPORT.md` com decisões, números das checagens e próximos passos. Se o
    usuário quiser publicar, faça deploy na Vercel (a integração está conectada) e devolva a URL.
 
 ## Princípios
