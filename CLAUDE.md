@@ -1,0 +1,34 @@
+# AgenteSites
+
+Este repositório é a casa do **Super Site Builder** — um agente do Claude Code que cria sites
+completos, de nível premiado, do briefing ao deploy.
+
+## Como trabalhar aqui
+
+- Qualquer pedido para criar, redesenhar ou melhorar um site → delegue ao agente
+  `super-site-builder` (`.claude/agents/super-site-builder.md`) ou siga o mesmo fluxo você mesmo.
+- O fluxo é conduzido pela skill `chief-of-staff`; a identidade visual vive em `DESIGN.md`
+  (skill `design-md`) e nada visual é codificado fora dele.
+- Cada site novo vai em `sites/<nome-do-projeto>/`, com seus próprios `DESIGN.md`,
+  `docs/BRIEF.md` e `docs/REPORT.md`.
+- Nada é "pronto" sem prova: build, lint, typecheck, screenshots em 390/768/1280/1440 px e
+  Lighthouse rodados de verdade.
+- Responda em português do Brasil.
+
+## Skills instaladas (`.claude/skills/`)
+
+| Skill | Origem |
+| --- | --- |
+| `chief-of-staff` | própria deste repo — orquestração e barra de qualidade |
+| `design-md` | própria, baseada na especificação google-labs-code/design.md (Apache-2.0) |
+| `find-skills` | vercel-labs/skills (MIT) |
+| `agent-browser` | vercel-labs/agent-browser (Apache-2.0) — requer `npm i -g agent-browser && agent-browser install` |
+| `design-taste-frontend` | Leonxlnx/taste-skill (MIT) |
+| `shadcn` | shadcn-ui/ui (MIT) |
+| `frontend-design` | anthropics/skills (ver LICENSE.txt) |
+
+## MCP (`.mcp.json`)
+
+- `mobbin` — referências reais de UI. Autentique com `/mcp` → mobbin → Authenticate (precisa de
+  conta Mobbin).
+- `shadcn` — busca e instala componentes de registries shadcn.

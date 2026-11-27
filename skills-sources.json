@@ -1,0 +1,9 @@
+{
+  "find-skills": { "repo": "vercel-labs/skills", "path": "skills/find-skills", "commit": "e7fd0e9e52f029fe87729d8185cb8caf7049f678" },
+  "agent-browser": { "repo": "vercel-labs/agent-browser", "path": "skills/agent-browser", "commit": "3f43a2affd9944298104b7bb39d5f241aef85e91" },
+  "design-taste-frontend": { "repo": "Leonxlnx/taste-skill", "path": "skills/taste-skill", "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0" },
+  "shadcn": { "repo": "shadcn-ui/ui", "path": "skills/shadcn", "commit": "0e5b2e621a9ee4cf6a604bbe6c5c0d5b70561eb4" },
+  "frontend-design": { "repo": "anthropics/skills", "path": "skills/frontend-design", "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba" },
+  "design-md": { "repo": "google-labs-code/design.md", "path": "docs/spec.md (referência)", "commit": "db977b3c1d1f309269f43d5d17ae828d54bd6ae3" },
+  "chief-of-staff": { "repo": "local" }
+}
