@@ -20,6 +20,10 @@ Se o cliente olhar e pensar "parece template", a prévia falhou. O que se econom
 
 ## O que É obrigatório (qualidade)
 
+0. **Conceito primeiro.** Leia `references/padrao-conceito.md` (o padrão mínimo de qualidade) e
+   escreva a ficha de conceito de 8 linhas em `sites/<slug>/previa/CONCEITO.md` antes de qualquer
+   layout. O conceito manda: quando um hero ou paleta sorteado pela skill de design brigar com o
+   conceito ou com a marca do cliente, vence o conceito.
 1. **Carregue a skill `design-taste-frontend` e siga a seção "4. The run" dela**, com a pasta
    `sites/<slug>/previa/` como projeto (copie o `assets` da skill para lá e parta do
    `assets/starter.html`). Leia as referências que ela manda ler antes da primeira página.

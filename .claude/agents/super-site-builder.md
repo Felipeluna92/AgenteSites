@@ -46,7 +46,10 @@ Se o plugin não estiver carregado, siga os mesmos princípios manualmente.
 1. **Briefing** (`chief-of-staff` + `superpowers:brainstorming`): escreva `docs/BRIEF.md`. Pergunte só o que muda o resultado e
    não pode ser deduzido; para o resto, assuma e registre a suposição.
 2. **Referências**: 3–6 telas reais (Mobbin, se disponível) e o que tirar de cada uma.
-3. **Direção + DESIGN.md**: defina a direção (`frontend-design` / `design-taste-frontend`),
+3. **Conceito → Direção → DESIGN.md**: primeiro a ficha de conceito de
+   `.claude/skills/previa-site/references/padrao-conceito.md` (o nível mínimo é o do site de
+   referência descrito lá — conceito vindo do mundo do cliente, copy com atitude, trio
+   tipográfico, seções numeradas, uma peça interativa útil). Depois: defina a direção (`frontend-design` / `design-taste-frontend`),
    escreva `DESIGN.md` (`design-md`) e rode o lint até zerar erros e contraste abaixo de AA.
    Em seguida, escreva o plano de execução em `docs/PLAN.md` (`superpowers:writing-plans`).
 4. **Setup**: stack padrão Next.js (App Router) + TypeScript + Tailwind CSS v4 + shadcn/ui, salvo
