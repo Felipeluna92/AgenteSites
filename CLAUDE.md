@@ -33,6 +33,12 @@ fechar, use `/criar-site` para o site completo.
 | `design-taste-frontend` | Leonxlnx/taste-skill (MIT) |
 | `shadcn` | shadcn-ui/ui (MIT) |
 | `frontend-design` | anthropics/skills (ver LICENSE.txt) |
+| `impeccable` | pbakaus/impeccable (Apache-2.0) — design, crítica, auditoria e polimento |
+| `web-design-guidelines` | vercel-labs/agent-skills — revisão de UI contra as diretrizes de web design |
+| `21st-ui` | 21st-dev/magic-mcp (MIT) — componentes e geração de UI pelo 21st MCP (antigo Magic MCP) |
+| `seo-audit` | coreyhaines31/marketingskills (MIT) — auditoria de SEO |
+| `core-web-vitals`, `performance` | addyosmani/web-quality-skills (MIT) — LCP, INP, CLS e desempenho |
+| `chrome-devtools`, `a11y-debugging`, `debug-optimize-lcp` | ChromeDevTools/chrome-devtools-mcp (Apache-2.0) — depuração no Chrome real |
 
 ## Plugin Superpowers (`.claude/settings.json`)
 
@@ -46,3 +52,7 @@ projeto, o Claude Code pede para confiar e instalar o plugin — aceite.
 - `mobbin` — referências reais de UI. Autentique com `/mcp` → mobbin → Authenticate (precisa de
   conta Mobbin).
 - `shadcn` — busca e instala componentes de registries shadcn.
+- `chrome-devtools` — controla um Chrome real (performance, rede, console, acessibilidade). Precisa de
+  Node.js e Google Chrome instalados.
+- `21st` — o 21st MCP (antigo Magic MCP). Precisa de chave gratuita em 21st.dev/mcp, guardada na
+  variável de ambiente `TWENTY_FIRST_API_KEY` (nunca cole a chave em arquivo do repositório).

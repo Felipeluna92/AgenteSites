@@ -36,5 +36,35 @@
     "repo": "obra/superpowers",
     "type": "plugin (via obra/superpowers-marketplace)",
     "version": "7.0.2"
+  },
+  "chrome-devtools": {
+    "repo": "ChromeDevTools/chrome-devtools-mcp",
+    "path": "skills/chrome-devtools (+ a11y-debugging, debug-optimize-lcp)",
+    "commit": "597b029dc9f1c1bbb48b71dc3d8abf25efec6f8c"
+  },
+  "web-design-guidelines": {
+    "repo": "vercel-labs/agent-skills",
+    "path": "skills/web-design-guidelines",
+    "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb"
+  },
+  "21st-ui": {
+    "repo": "21st-dev/magic-mcp",
+    "path": "skills/21st-ui",
+    "commit": "6b5299e8a83ceffa73d4fc4e148905bb3eeeeb55"
+  },
+  "impeccable": {
+    "repo": "pbakaus/impeccable",
+    "path": ".claude/skills/impeccable",
+    "commit": "2fc5e1459efbbf06d92c7306517c286bf12490cf"
+  },
+  "seo-audit": {
+    "repo": "coreyhaines31/marketingskills",
+    "path": "skills/seo-audit",
+    "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64"
+  },
+  "core-web-vitals": {
+    "repo": "addyosmani/web-quality-skills",
+    "path": "skills/core-web-vitals (+ performance)",
+    "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00"
   }
 }
