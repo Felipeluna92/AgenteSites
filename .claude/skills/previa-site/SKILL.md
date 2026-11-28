@@ -1,54 +1,51 @@
 ---
 name: previa-site
-description: Modo econômico — cria uma prévia/apresentação de site (uma página HTML só, para abordar um cliente) gastando o mínimo de tokens, mais uma mensagem curta de abordagem. Use quando o usuário pedir "prévia", "apresentação", "amostra", "mockup", "demo para o cliente" ou "algo rápido para mostrar", em vez do site completo.
-argument-hint: <nome do negócio, ramo, cidade, cores/Instagram se tiver>
-model: sonnet
+description: Cria uma prévia de site de alto nível para abordar um cliente — uma página estática curta (hero + 3 a 5 seções) feita com o padrão completo da skill design-taste-frontend (layouts de hero, momentos animados, paleta do ramo ou da marca, copy de verdade e o gate que reprova página genérica), mais uma mensagem de abordagem. Use quando o usuário pedir "prévia", "apresentação", "amostra", "mockup", "demo para o cliente" ou "algo para mostrar ao cliente", em vez do site completo.
+argument-hint: <negócio, ramo, cidade — ou: leia sites/<cliente>/prompt.md>
 ---
 
-# Prévia de site (modo econômico)
+# Prévia de site — curta, mas impressionante
 
-Objetivo: em **um único arquivo** `sites/<slug>/previa.html`, uma página bonita o suficiente para o
-cliente dizer "quero". Pedido: $ARGUMENTS
+Pedido: $ARGUMENTS
 
-## Regras de economia (obrigatórias)
+A prévia é a **primeira impressão** que vende o projeto. Ela pode ser curta, nunca genérica.
+Se o cliente olhar e pensar "parece template", a prévia falhou. O que se economiza é escopo
+(menos seções, sem framework, sem documentação), **nunca qualidade visual**.
 
-- **Não** carregue outras skills, não use subagentes, não pesquise na web, não use Mobbin, não
-  escreva BRIEF/PLAN/REPORT, não instale nada, não crie projeto Next.js.
-- **Não pergunte nada**: assuma o que faltar (nome, cores, textos) e siga.
-- Escreva o arquivo **de uma vez**, com uma única chamada Write. Nada de reler o arquivo.
-- HTML + CSS inline em `<style>`, **sem JavaScript** (no máximo 10 linhas, só se indispensável).
-  Fonte: 1 família do Google Fonts. Ícones: SVG inline simples. Imagens: só se o usuário passar
-  links; senão use blocos de cor/gradiente sutil e tipografia forte — nunca imagens quebradas.
-- Alvo: **até ~250 linhas**.
+## O que NÃO fazer (economia)
 
-## Conteúdo (só isto)
+- Sem Next.js nem `npm install`: página estática em `sites/<slug>/previa/index.html`.
+- Sem BRIEF/PLAN/REPORT, sem Mobbin, sem subagentes, sem perguntas ao usuário — assuma e siga.
+- Página curta: hero + 3 a 5 seções + fechamento + rodapé.
 
-1. Topo: logo em texto + 1 botão.
-2. Hero: título forte e específico do negócio, subtítulo de uma linha, CTA principal
-   (ex.: "Agendar pelo WhatsApp").
-3. 3 diferenciais ou serviços (cards).
-4. Faixa de prova/confiança (localização, horário ou "atendimento em X") — nada de depoimento
-   inventado.
-5. CTA final + rodapé com contato.
+## O que É obrigatório (qualidade)
 
-Um selo discreto no rodapé: "Prévia de proposta — ilustrativa".
-
-## Padrão visual mínimo
-
-Uma cor de destaque coerente com o ramo, fundo claro ou escuro (não os dois), muito respiro,
-títulos grandes (`clamp()`), cantos e espaçamentos consistentes (variáveis CSS em `:root`),
-responsivo de 320 px a 1440 px sem rolagem horizontal, contraste legível. Nada de gradiente roxo
-genérico nem emojis como ícones.
-
-## Conferência (barata)
-
-Se houver Node com Playwright disponível, tire **uma** screenshot a 390 px e **uma** a 1280 px
-(deviceScaleFactor 1) e corrija só problemas visíveis. Se não houver, pule.
+1. **Carregue a skill `design-taste-frontend` e siga a seção "4. The run" dela**, com a pasta
+   `sites/<slug>/previa/` como projeto (copie o `assets` da skill para lá e parta do
+   `assets/starter.html`). Leia as referências que ela manda ler antes da primeira página.
+   - Defina o *kind* certo (clínica, loja, restaurante, salão = `place` ou `service`).
+   - **Use a marca do cliente**: logo e cores dele via `start.mjs brand` (não a paleta sorteada).
+   - **Use as fotos reais do cliente** (pasta `sites/<slug>/fotos/`) no hero e numa seção de
+     estrutura/ambiente. Fotos são o que mais separa uma prévia premium de uma genérica.
+   - **Hero e momentos sorteados** pelos scripts da skill (`deal.mjs`, `moments.mjs pick`) —
+     1 ou 2 momentos animados (ex.: photo-chapters, word-highlight, picture-develops).
+   - Copy escrita antes do layout, com voz própria do negócio, fatos reais (nota no Google,
+     endereço, horário, especialidades) e um único CTA principal (normalmente WhatsApp).
+2. **Rode o gate da skill** (`gate.mjs`) até `GATE: PASS` ou `GATE: OPEN` (no máximo 3 rodadas),
+   e olhe as screenshots de 1440 e 390 px com olho de diretor de arte antes de entregar.
+3. **Teste de "genérico"** — refaça o que falhar:
+   - Daria para trocar o nome do negócio por outro do mesmo ramo sem mudar nada? → genérico.
+   - O hero tem foto real ou composição forte, ou só texto centralizado sobre fundo liso? 
+   - Há pelo menos um momento visual memorável ao rolar a página?
+   - Os ícones são SVG consistentes (nunca emojis)? A tipografia tem personalidade?
+4. Se `sites/<slug>/referencia/` existir (prints ou links de um site que o usuário admira),
+   estude-o antes de começar e iguale ou supere o nível dele — sem copiar marca ou texto.
 
 ## Entrega
 
 Responda em poucas linhas, em português:
-- caminho do arquivo (e como abrir: duplo clique no `previa.html`);
+- onde está a página (`sites/<slug>/previa/index.html` — abrir com duplo clique) e a linha
+  `GATE:` do resultado;
 - uma **mensagem de abordagem** pronta para WhatsApp/Instagram (máx. 4 linhas, tom humano,
-  sem promessas exageradas).
-Se o usuário quiser um link, ofereça publicar na Vercel em uma linha.
+  citando algo real do negócio, sem promessas exageradas);
+- se quiser um link para mandar ao cliente, ofereça publicar na Vercel em uma linha.
