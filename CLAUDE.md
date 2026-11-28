@@ -15,6 +15,11 @@ completos, de nível premiado, do briefing ao deploy.
   Lighthouse rodados de verdade.
 - Responda em português do Brasil.
 
+## Direção de marca
+
+Todo site novo começa por `/direcao-de-marca <nicho>`: "vamos construir isso como uma marca, não
+como um template" — descoberta, estratégia, direção de arte, prompts de imagem e só depois código.
+
 ## Prévia para abordar clientes
 
 Para abordar um cliente, use `/previa-site <negócio, ramo, cidade>`: uma página estática curta,
@@ -27,6 +32,7 @@ fechar, use `/criar-site` para o site completo.
 | Skill | Origem |
 | --- | --- |
 | `chief-of-staff` | própria deste repo — orquestração e barra de qualidade |
+| `direcao-de-marca` | própria — framework de direção de marca do curso (prompt 01) + estrutura de saúde (prompt 02) |
 | `design-md` | própria, baseada na especificação google-labs-code/design.md (Apache-2.0) |
 | `find-skills` | vercel-labs/skills (MIT) |
 | `agent-browser` | vercel-labs/agent-browser (Apache-2.0) — requer `npm i -g agent-browser && agent-browser install` |
