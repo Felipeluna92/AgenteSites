@@ -15,7 +15,7 @@ completos, de nível premiado, do briefing ao deploy.
   Lighthouse rodados de verdade.
 - Responda em português do Brasil.
 
-## Prévia rápida (modo econômico)
+## Prévia para abordar clientes
 
 Para abordar um cliente, use `/previa-site <negócio, ramo, cidade>`: uma página estática curta,
 feita com o padrão completo da `design-taste-frontend` (fotos reais, marca do cliente, momentos
