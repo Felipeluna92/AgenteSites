@@ -15,6 +15,12 @@ completos, de nível premiado, do briefing ao deploy.
   Lighthouse rodados de verdade.
 - Responda em português do Brasil.
 
+## Prévia rápida (modo econômico)
+
+Para só abordar um cliente, use `/previa-site <negócio, ramo, cidade>`: uma página HTML única +
+mensagem de abordagem, sem o fluxo completo (poucos tokens, modelo Sonnet). Se o cliente fechar,
+use `/criar-site` para o site completo.
+
 ## Skills instaladas (`.claude/skills/`)
 
 | Skill | Origem |

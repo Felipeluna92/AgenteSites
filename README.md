@@ -10,7 +10,13 @@ relatório com as métricas — sem entregar nada que não tenha sido verificado
 /criar-site Landing page para uma clínica odontológica em Curitiba, público adulto, CTA "Agendar avaliação"
 ```
 
-ou simplesmente peça "crie um site para …" — o agente `super-site-builder` é acionado
+Só uma prévia para abordar um cliente (rápido e barato):
+
+```text
+/previa-site Barbearia Navalha, Contagem-MG, cores preto e dourado
+```
+
+Ou simplesmente peça "crie um site para …" — o agente `super-site-builder` é acionado
 automaticamente.
 
 ## Setup (uma vez)
