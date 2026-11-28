@@ -21,6 +21,13 @@ leia também `references/landing-saude.md` (estrutura e conversão comprovadas p
    - Se o usuário já mandou material (Instagram, Google Maps, fotos, logo, site atual), **extraia
      as respostas dele antes de perguntar** e pergunte só o que faltar.
    - Se ele não souber responder, **recomende** (Fase 2) e siga — nunca trave o projeto.
+   - **Pesquisa automática do cliente:** abra o Google Maps no navegador (`agent-browser` ou
+     Playwright, viewport de desktop, esperar ~15s) com
+     `https://www.google.com/maps/search/?api=1&query=<nome+cidade>` e leia nome, nota, endereço
+     com CEP, horário, telefone e site. Sem login o Maps não mostra os textos das avaliações.
+     O Instagram bloqueia navegadores de servidor (pede login): na nuvem, peça prints do perfil;
+     no PC do usuário, o `chrome-devtools` usa o Chrome dele e pode abrir o perfil logado.
+     Se dados divergirem entre fontes (ex.: telefones diferentes), aponte ao usuário em vez de escolher.
 3. **Depois das respostas, apresente** os 12 entregáveis: Brand Strategy · Creative Direction ·
    Visual DNA · Color Palette (HEX + onde usar) · Typography (display/body/utility) · Photography
    Direction · Website Architecture (atenção → curiosidade → entendimento → desejo → confiança →
