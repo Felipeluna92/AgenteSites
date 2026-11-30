@@ -46,7 +46,7 @@
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{background:var(--noite);color:var(--creme);transition:background-color .6s cubic-bezier(.25,1,.5,1);font-family:var(--f-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--noite);color:var(--creme);transition:background-color .6s cubic-bezier(.25,1,.5,1);font-family:var(--f-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -183,6 +183,34 @@ html{overflow-x:clip}
   .track::-webkit-scrollbar{display:none}
   .panel{width:min(78vw,360px);scroll-snap-align:start}
   .swipe{display:block}
+}
+
+
+/* cena cinematográfica */
+.cena{height:420vh;background:#060606}
+.cena-stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#060606}
+.cena canvas,.cena-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 62%}
+.cena canvas{opacity:0;transition:opacity .4s}
+.cena.is-live canvas{opacity:1}
+.cena.is-live .cena-poster{visibility:hidden}
+.cena-ui{position:relative;z-index:2;padding-top:110px;display:grid;gap:14px}
+.cena-t{font-size:clamp(34px,4.4vw,64px);max-width:12ch;color:var(--creme)}
+.beats{list-style:none;position:absolute;z-index:2;left:max(var(--gutter),calc((100vw - var(--wrap))/2 + var(--gutter)));bottom:14vh;width:min(360px,34vw)}
+.beat{position:absolute;left:0;bottom:0;width:100%;display:grid;gap:10px;opacity:0;transform:translateY(24px)}
+.beat p{color:#d9d3c7;font-size:clamp(17px,1.4vw,20px);line-height:1.45}
+.beat--end p{font-size:clamp(30px,3.4vw,50px);color:var(--creme);line-height:1}
+.cena-bar{position:absolute;z-index:2;left:50%;bottom:28px;width:160px;height:2px;margin-left:-80px;background:rgba(244,240,232,.15)}
+.cena-bar i{position:absolute;inset:0;background:var(--luz);transform-origin:left;transform:scaleX(0)}
+html:not(.fx) .cena{height:auto}
+html:not(.fx) .cena-stage{height:auto;min-height:100svh}
+html:not(.fx) .beats{position:relative;left:auto;bottom:auto;width:auto;padding:0 var(--gutter) 48px;display:grid;gap:22px;margin-top:52vh}
+html:not(.fx) .beat{position:relative;opacity:1;transform:none}
+@media (max-width:860px){
+  .cena{height:360vh}
+  .beats{left:var(--gutter);right:var(--gutter);width:auto;bottom:9vh}
+  .cena-ui{padding-top:84px}
+  .cena-t{font-size:30px}
+  .cena-stage::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(6,6,6,.92));z-index:1}
 }
 
 /* caso */
@@ -373,6 +401,25 @@ html.js .zap.is-on{opacity:1;transform:none;pointer-events:auto}
     <span>Implantes</span><span>Protocolo</span><span>Ortodontia</span><span>Próteses</span><span>Coroas</span><span>Restaurações</span><span>Estética do sorriso</span>
   </div>
 </div>
+
+<!-- CENA: implante peça por peça (vídeo controlado pela rolagem) -->
+<section class="cena" id="peca-por-peca" data-theme="noite" aria-labelledby="cena-t" data-src="assets/seq/implante/" data-frames="121">
+  <div class="cena-stage">
+    <img class="cena-poster" src="assets/seq/implante/poster.jpg" alt="Implante dentário montado: parafuso de titânio, conector e coroa de cerâmica" width="1600" height="900" loading="lazy">
+    <canvas aria-hidden="true"></canvas>
+    <div class="cena-ui wrap">
+      <p class="label"><b>Peça por peça</b> — role para montar</p>
+      <h2 id="cena-t" class="display cena-t">O implante, <span class="it hl">por dentro.</span></h2>
+    </div>
+    <ol class="beats">
+      <li class="beat" data-at="0.02" data-out="0.24"><span class="label"><b>01</b> — Parafuso de titânio</span><p>Fica no osso, no lugar da raiz. É ele que dá firmeza.</p></li>
+      <li class="beat" data-at="0.26" data-out="0.52"><span class="label"><b>02</b> — Conector</span><p>Liga o parafuso à coroa, com encaixe de precisão.</p></li>
+      <li class="beat" data-at="0.55" data-out="0.84"><span class="label"><b>03</b> — Coroa de cerâmica</span><p>A parte que aparece no sorriso — na cor e no formato do seu dente.</p></li>
+      <li class="beat beat--end" data-at="0.87" data-out="1.01"><span class="label"><b>Pronto</b></span><p class="display">Firme como<br>um dente <span class="it hl">de verdade.</span></p></li>
+    </ol>
+    <div class="cena-bar" aria-hidden="true"><i></i></div>
+  </div>
+</section>
 
 <!-- 01 ESPECIALIDADE -->
 <section class="esp" data-theme="luz" aria-labelledby="esp-t">
@@ -659,6 +706,40 @@ document.addEventListener('DOMContentLoaded', () => {
     if(t!==cur){cur=t;document.body.style.backgroundColor=colors[t];}};
   addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(paint);}},{passive:true});
   addEventListener('resize',paint); paint();
+
+
+  // ---------- cena: implante peça por peça (quadros controlados pela rolagem) ----------
+  (()=>{
+    const sec=document.querySelector('.cena'); if(!sec) return;
+    const n=+sec.dataset.frames; if(!n) return;
+    const canvas=sec.querySelector('canvas'), ctx=canvas.getContext('2d');
+    const base=sec.dataset.src+(innerWidth<760?'m/':'');
+    const imgs=new Array(n); let cur=-1, started=false;
+    const draw=i=>{const im=imgs[i]; if(!im||!im.complete||!im.naturalWidth) return;
+      const dpr=Math.min(devicePixelRatio||1,2), w=canvas.clientWidth, h=canvas.clientHeight;
+      if(canvas.width!==Math.round(w*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
+      // o implante ocupa a altura útil (abaixo do menu); no celular sobra espaço embaixo para os textos
+      const mob=w<861, head=(mob?68:76)*dpr, H=canvas.height-head;
+      const dh=H*(mob?0.66:0.9), sc=dh/im.naturalHeight, dw=im.naturalWidth*sc;
+      const y=mob? head+H*0.1 : head+(H-dh)/2;
+      ctx.fillStyle='#060606'; ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.drawImage(im,(canvas.width-dw)/2,y,dw,dh); cur=i;};
+    const load=()=>{ if(started) return; started=true;
+      for(let i=0;i<n;i++){const im=new Image(); im.decoding='async'; im.src=base+String(i+1).padStart(4,'0')+'.webp'; imgs[i]=im;
+        if(i===0) im.onload=()=>{draw(0); sec.classList.add('is-live');};}};
+    new IntersectionObserver((e,o)=>{ if(e[0].isIntersecting){load(); o.disconnect();} },{rootMargin:'150% 0px'}).observe(sec);
+    addEventListener('resize',()=>{ if(cur>=0) draw(cur); });
+    const st={f:0};
+    gsap.to(st,{f:n-1,ease:'none',scrollTrigger:{trigger:sec,start:'top top',end:'bottom bottom',scrub:.4},
+      onUpdate:()=>{ const f=Math.round(st.f); if(f!==cur) draw(f); }});
+    gsap.to('.cena-bar i',{scaleX:1,ease:'none',scrollTrigger:{trigger:sec,start:'top top',end:'bottom bottom',scrub:true}});
+    gsap.to('.cena-ui',{opacity:0,y:-30,ease:'none',scrollTrigger:{trigger:sec,start:'top top',end:'+=40%',scrub:true}});
+    sec.querySelectorAll('.beat').forEach(b=>{
+      const at=+b.dataset.at, out=+b.dataset.out, len=()=>sec.offsetHeight-innerHeight;
+      gsap.timeline({scrollTrigger:{trigger:sec,start:()=>'top+='+at*len()+' top',end:()=>'top+='+Math.min(out,1)*len()+' top',scrub:true,invalidateOnRefresh:true}})
+        .fromTo(b,{opacity:0,y:24},{opacity:1,y:0,duration:.25}).to(b,{opacity:1,duration:.5}).to(b,{opacity:out>1?1:0,y:out>1?0:-24,duration:.25});
+    });
+  })();
 
   // ---------- linha de LED ----------
   gsap.to('.led i',{scaleY:1,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:.4}});
