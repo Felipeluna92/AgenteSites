@@ -20,9 +20,8 @@ Se o cliente olhar e pensar "parece template", a prévia falhou. O que se econom
 
 ## O que É obrigatório (qualidade)
 
-0. **Briefing e referências.** Se ainda não houver `sites/<slug>/PROMPT.md`, gere com
-   `/gerar-prompt-site` (inclui referências do Refero Styles). Se houver, siga-o — inclusive os
-   princípios das referências.
+0. **Briefing.** Se ainda não houver `sites/<slug>/PROMPT.md`, gere com `/gerar-prompt-site`.
+   Se houver, siga-o.
 0. **Conceito primeiro.** Leia `references/padrao-conceito.md` (o padrão mínimo de qualidade) e
    escreva a ficha de conceito de 8 linhas em `sites/<slug>/previa/CONCEITO.md` antes de qualquer
    layout. O conceito manda: quando um hero ou paleta sorteado pela skill de design brigar com o

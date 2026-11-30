@@ -28,11 +28,6 @@ leia também `references/landing-saude.md` (estrutura e conversão comprovadas p
      O Instagram bloqueia navegadores de servidor (pede login): na nuvem, peça prints do perfil;
      no PC do usuário, o `chrome-devtools` usa o Chrome dele e pode abrir o perfil logado.
      Se dados divergirem entre fontes (ex.: telefones diferentes), aponte ao usuário em vez de escolher.
-   - **Referências do Refero Styles:** antes da direção de arte, busque 3–5 estilos no MCP
-     `refero` (`refero_search_styles` → `refero_get_style`, como na skill `refero-design`) por
-     nicho, estética e cor da marca; escolha 2–3 e registre os princípios herdados. Sem o MCP,
-     peça ao usuário o link + DESIGN.md de estilos que ele goste em styles.refero.design (o site
-     bloqueia robôs de IA no robots.txt — não raspe).
 3. **Depois das respostas, apresente** os 12 entregáveis: Brand Strategy · Creative Direction ·
    Visual DNA · Color Palette (HEX + onde usar) · Typography (display/body/utility) · Photography
    Direction · Website Architecture (atenção → curiosidade → entendimento → desejo → confiança →

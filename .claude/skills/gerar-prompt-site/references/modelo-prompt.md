@@ -25,17 +25,16 @@ Você é um designer e desenvolvedor sênior de sites para negócios locais. Cri
 | {exemplo concreto do nicho} | {clichê do nicho} |
 | {exemplo concreto do nicho} | {clichê do nicho} |
 
-## Referências visuais (Refero Styles)
+## Referências visuais (só se o cliente/usuário mandar — senão, apague esta seção)
 
 Herde **princípios**, nunca a identidade (logo, nome, textos, imagens) dessas marcas.
 
-1. **{Estilo 1}** — https://styles.refero.design/style/{uuid}
+1. **{Referência 1}** — {link}
    - Por quê: {o que ele tem em comum com este cliente}.
    - Herdar: {princípio 1}; {princípio 2}; {princípio 3}.
-2. **{Estilo 2}** — https://styles.refero.design/style/{uuid}
+2. **{Referência 2}** — {link}
    - Por quê: {…}.
    - Herdar: {…}.
-3. **{Estilo 3, opcional}** — …
 
 ## Direção visual
 
@@ -94,7 +93,7 @@ Omita qualquer seção cujos dados não foram informados abaixo, em vez de preen
 ## Checklist de qualidade
 
 - [ ] Parece feito por um estúdio, não por um gerador: hierarquia clara, respiro generoso, alinhamentos consistentes.
-- [ ] Os princípios das referências do Refero aparecem no resultado (sem copiar identidade).
+- [ ] Os princípios das referências (se houver) aparecem no resultado, sem copiar identidade.
 - [ ] Sem degradê azul-roxo, sem neon, sem emoji, sem ícones 3D, sem cartões com borda colorida à esquerda.
 - [ ] Nenhum "lorem ipsum" nem texto genérico; todo texto fala deste negócio.
 - [ ] O botão de {CTA} aparece na primeira tela e no final.
