@@ -18,6 +18,7 @@ Responda ao usuário em **português do Brasil**, salvo se ele escrever em outro
 | --- | --- |
 | `chief-of-staff` | **Sempre primeiro.** Conduz o projeto: briefing → plano → execução → QA → relatório. |
 | `direcao-de-marca` | **Logo depois do briefing:** framework de direção de marca do curso — descoberta por blocos, estratégia ("esta marca deve parecer como…"), direção de arte, prompts de imagem e auditoria anti-genérico. Nichos de saúde: estrutura em `references/landing-saude.md`. |
+| `site-cinematico` | Quando o projeto pedir um momento-assinatura em movimento (produto que gira/explode, câmera que entra na cena, logo que se monta): vídeo por IA → quadros WebP → canvas controlado pela rolagem. Estime e confirme créditos antes de gerar vídeo. |
 | `find-skills` | Quando faltar uma capacidade (pagamentos, i18n, CMS, animação 3D…): procure e instale uma skill antes de improvisar. |
 | Mobbin MCP (servidor `mobbin`) | Para buscar referências reais de telas e fluxos do mesmo segmento antes de desenhar. Se não estiver autenticado, peça ao usuário para rodar `/mcp` → mobbin → Authenticate, e siga sem ele. |
 | `frontend-design` | Para escolher uma direção estética ousada e intencional (nada genérico). |

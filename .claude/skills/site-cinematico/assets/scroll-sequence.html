@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo — sequência controlada pela rolagem</title>
+<style>
+/* Modelo mínimo da técnica "vídeo que anda com a rolagem" (Apple/Tesla/Canon dos vídeos).
+   Troque data-src/data-frames pelos quadros gerados com scripts/frames.sh. */
+:root{--bg:#f1eee6;--ink:#0d0e0f;--accent:#e4572e}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif}
+.loader{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:600 14vw/1 system-ui;letter-spacing:-.04em;transition:opacity .6s,visibility .6s}
+.loader.done{opacity:0;visibility:hidden}
+.seq{position:relative;height:500vh}                 /* duração da cena = altura da seção */
+.seq-stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.seq canvas{width:100%;height:100%;display:block}
+.beat{position:absolute;left:6vw;max-width:28ch;font:800 clamp(36px,6vw,96px)/.95 system-ui;letter-spacing:-.04em;opacity:0}
+.beat small{display:block;font:500 12px/1.4 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px;color:var(--accent)}
+.next{min-height:100svh;display:grid;place-items:center;font:700 6vw system-ui}
+@media (prefers-reduced-motion:reduce){.seq{height:auto}.seq-stage{position:relative}}
+</style>
+</head>
+<body>
+<div class="loader" id="loader">0</div>
+
+<section class="seq" data-src="frames/" data-frames="120" data-ext="webp" aria-label="Produto em movimento">
+  <div class="seq-stage">
+    <canvas aria-hidden="true"></canvas>
+    <!-- "beats": textos que entram em pontos da cena (0 a 1 = início a fim da rolagem) -->
+    <p class="beat" data-at="0.05" data-out="0.3" style="top:22vh"><small>01 — O produto</small>Feito para durar.</p>
+    <p class="beat" data-at="0.4" data-out="0.65" style="top:30vh"><small>02 — Por dentro</small>Cada peça no lugar.</p>
+    <p class="beat" data-at="0.75" data-out="1" style="top:22vh"><small>03 — Pronto</small>Agora é seu.</p>
+  </div>
+</section>
+<section class="next">Próxima seção</section>
+
+<script src="gsap.min.js"></script>
+<script src="ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+document.querySelectorAll('.seq').forEach(sec => {
+  const canvas = sec.querySelector('canvas'), ctx = canvas.getContext('2d');
+  const mobile = innerWidth < 760;
+  const n = +sec.dataset.frames, ext = sec.dataset.ext || 'webp';
+  const base = sec.dataset.src + (mobile ? 'm/' : '');
+  const url = i => base + String(i + 1).padStart(4, '0') + '.' + ext;
+  const imgs = new Array(n); let loaded = 0, current = 0;
+  const loader = document.getElementById('loader');
+
+  // desenha cobrindo a tela (object-fit: cover) com nitidez em telas retina
+  const draw = i => {
+    const img = imgs[i]; if (!img || !img.complete || !img.naturalWidth) return;
+    const dpr = Math.min(devicePixelRatio || 1, 2), w = canvas.clientWidth, h = canvas.clientHeight;
+    if (canvas.width !== w * dpr) { canvas.width = w * dpr; canvas.height = h * dpr; }
+    const s = Math.max(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight);
+    const dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+    ctx.drawImage(img, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
+  };
+
+  // carrega o 1º quadro já, o resto em ordem (com contador no loader)
+  for (let i = 0; i < n; i++) {
+    const im = new Image(); im.decoding = 'async'; im.src = url(i); imgs[i] = im;
+    im.onload = () => { loaded++; if (i === current) draw(i);
+      if (loader) { loader.textContent = Math.round(loaded / n * 100); if (loaded === n) loader.classList.add('done'); } };
+  }
+  addEventListener('resize', () => draw(current));
+
+  if (reduce) { current = n - 1; return; }
+  const state = { f: 0 };
+  gsap.to(state, { f: n - 1, ease: 'none', snap: 'f',
+    scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: 0.5 },
+    onUpdate: () => { const f = Math.round(state.f); if (f !== current) { current = f; draw(f); } } });
+
+  sec.querySelectorAll('.beat').forEach(b => {
+    const at = +b.dataset.at, out = +b.dataset.out, len = sec.offsetHeight - innerHeight;
+    gsap.timeline({ scrollTrigger: { trigger: sec, start: () => 'top+=' + at * len + ' top', end: () => 'top+=' + out * len + ' top', scrub: true } })
+      .fromTo(b, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .3 })
+      .to(b, { opacity: 1, duration: .4 })
+      .to(b, { opacity: 0, y: -40, duration: .3 });
+  });
+});
+</script>
+</body>
+</html>

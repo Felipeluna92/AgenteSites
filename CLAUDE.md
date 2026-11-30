@@ -32,6 +32,7 @@ fechar, use `/criar-site` para o site completo.
 | Skill | Origem |
 | --- | --- |
 | `chief-of-staff` | própria deste repo — orquestração e barra de qualidade |
+| `site-cinematico` | própria — vídeo gerado por IA controlado pela rolagem (técnica dos vídeos de referência; ver `docs/analise-videos-referencia.md`) |
 | `direcao-de-marca` | própria — framework de direção de marca do curso (prompt 01) + estrutura de saúde (prompt 02) |
 | `design-md` | própria, baseada na especificação google-labs-code/design.md (Apache-2.0) |
 | `find-skills` | vercel-labs/skills (MIT) |
