@@ -25,6 +25,10 @@
       "headers": {
         "x-api-key": "${TWENTY_FIRST_API_KEY}"
       }
+    },
+    "refero": {
+      "type": "http",
+      "url": "https://api.refero.design/mcp"
     }
   }
 }

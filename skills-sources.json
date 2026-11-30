@@ -66,5 +66,11 @@
     "repo": "addyosmani/web-quality-skills",
     "path": "skills/core-web-vitals (+ performance)",
     "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00"
+  },
+  "refero-design": {
+    "repo": "referodesign/refero_skill",
+    "path": "skills/refero-design",
+    "commit": "89174b88275f271584e65c6ee121252de818e5a8",
+    "mcp": "https://api.refero.design/mcp"
   }
 }

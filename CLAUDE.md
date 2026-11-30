@@ -20,6 +20,11 @@ completos, de nível premiado, do briefing ao deploy.
 Todo site novo começa por `/direcao-de-marca <nicho>`: "vamos construir isso como uma marca, não
 como um template" — descoberta, estratégia, direção de arte, prompts de imagem e só depois código.
 
+## Gerar o prompt do site
+
+`/gerar-prompt-site <negócio, nicho, cidade>` monta `sites/<slug>/PROMPT.md` (formato do briefing da
+My Pets Special) já com 2–3 referências do Refero Styles e os princípios a herdar.
+
 ## Prévia para abordar clientes
 
 Para abordar um cliente, use `/previa-site <negócio, ramo, cidade>`: uma página estática curta,
@@ -32,6 +37,8 @@ fechar, use `/criar-site` para o site completo.
 | Skill | Origem |
 | --- | --- |
 | `chief-of-staff` | própria deste repo — orquestração e barra de qualidade |
+| `gerar-prompt-site` | própria — gera o briefing do site no formato padrão, com referências do Refero Styles |
+| `refero-design` | referodesign/refero_skill (MIT) — pesquisa de referências reais (styles, screens, flows) via MCP `refero` |
 | `site-cinematico` | própria — vídeo gerado por IA controlado pela rolagem (técnica dos vídeos de referência; ver `docs/analise-videos-referencia.md`) |
 | `direcao-de-marca` | própria — framework de direção de marca do curso (prompt 01) + estrutura de saúde (prompt 02) |
 | `design-md` | própria, baseada na especificação google-labs-code/design.md (Apache-2.0) |
@@ -61,5 +68,8 @@ projeto, o Claude Code pede para confiar e instalar o plugin — aceite.
 - `shadcn` — busca e instala componentes de registries shadcn.
 - `chrome-devtools` — controla um Chrome real (performance, rede, console, acessibilidade). Precisa de
   Node.js e Google Chrome instalados.
+- `refero` — Refero (styles.refero.design: 2.000+ sites em DESIGN.md; também telas e fluxos). Exige plano
+  pago da Refero; autentique com `/mcp` → refero → Authenticate. Sem ele, cole links/DESIGN.md manualmente
+  (o site bloqueia robôs de IA — não raspar).
 - `21st` — o 21st MCP (antigo Magic MCP). Precisa de chave gratuita em 21st.dev/mcp, guardada na
   variável de ambiente `TWENTY_FIRST_API_KEY` (nunca cole a chave em arquivo do repositório).
