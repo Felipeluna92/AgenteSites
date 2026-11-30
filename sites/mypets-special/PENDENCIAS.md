@@ -16,3 +16,8 @@
 - Logo oficial (hoje o site usa a inicial "M" em azul).
 - Tons exatos do azul e do dourado da marca, se houver manual.
 - Se existe algo que o site pode prometer com segurança: busca e entrega, foto quando o pet fica pronto, produtos usados.
+
+## Figma
+- Biblioteca da marca: https://www.figma.com/design/NptnAxTKj127rJ7uteF3ff — variáveis de cor (mesmos nomes do CSS), estilos de texto, 16 ícones próprios, botão (3 estilos × 2 tamanhos), chip de ícone, selo de avaliação e selo da marca.
+- Os SVGs usados no site ficam em `assets/figma/` (exportados do arquivo acima). Ao alterar um ícone no Figma, exporte de novo e substitua o arquivo.
+- O selo "M" com a patinha é provisório até o cliente enviar a logo oficial.

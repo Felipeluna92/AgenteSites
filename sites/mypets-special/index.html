@@ -12,7 +12,7 @@
 <meta property="og:description" content="Banho e tosa na Vila Fátima, em Piracicaba. Nota 4,9 no Google. Agende pelo WhatsApp.">
 <!-- [CONFIRMAR] Trocar por uma foto real (1200x630) de um pet atendido, com autorização do tutor -->
 <meta property="og:image" content="fotos/og-pet-pos-banho.jpg">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d4f91'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="assets/figma/marca.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -89,17 +89,18 @@ h3{font-size:clamp(22px,2.4vw,26px);line-height:1.2}
 
 /* ===== Botões ===== */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:var(--radius);background:var(--accent);color:var(--on-accent);font-weight:800;font-size:16px;text-decoration:none;transition:background-color .2s,transform .2s;border:0;white-space:nowrap;text-align:center}
+.btn:not(.btn--ghost){box-shadow:0 8px 18px -8px rgba(29,79,145,.28)}
 .btn:hover{background:var(--accent-hover);color:var(--on-accent);transform:translateY(-1px)}
 .btn svg{width:22px;height:22px;flex:none}
 .btn--ghost{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 2px rgba(29,79,145,.28)}
 .btn--ghost:hover{background:rgba(29,79,145,.06);color:var(--accent-hover)}
-.icon{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.icon{width:24px;height:24px;flex:none;fill:none}
 
 /* ===== Cabeçalho ===== */
 .top{position:sticky;top:0;z-index:40;background:rgba(251,245,234,.92);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);min-height:44px}
-.brand-mark{width:38px;height:38px;border-radius:12px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-family:var(--serif);font-size:22px}
+.brand-mark{width:40px;height:40px;border-radius:12px;display:block}
 .brand-name{font-family:var(--serif);font-size:21px;line-height:1}
 .brand-name small{display:block;font-family:var(--sans);font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:4px}
 .nav{display:none;gap:26px;font-weight:700;font-size:15px}
@@ -116,7 +117,7 @@ h3{font-size:clamp(22px,2.4vw,26px);line-height:1.2}
 .rating{display:inline-flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 16px 10px 12px;min-height:44px;color:var(--text);text-decoration:none;font-weight:700;font-size:15px;box-shadow:var(--shadow)}
 .rating:hover{color:var(--text);border-color:rgba(29,79,145,.35)}
 .stars{display:inline-flex;gap:2px;color:var(--gold)}
-.stars svg{width:16px;height:16px;fill:currentColor;stroke:none}
+.stars svg{width:16px;height:16px}
 .rating .num{font-family:var(--serif);font-size:22px;font-weight:400;line-height:1}
 .rating .muted{color:var(--muted);font-weight:600}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;width:100%}
@@ -144,7 +145,8 @@ h3{font-size:clamp(22px,2.4vw,26px);line-height:1.2}
 .svc-grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 .svc{min-width:0}
 .svc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:grid;gap:12px;align-content:start}
-.svc-ico{width:48px;height:48px;border-radius:14px;background:var(--bg-3);color:var(--accent);display:grid;place-items:center}
+.svc-ico{width:52px;height:52px;border-radius:16px;background:var(--bg-3);color:var(--accent);display:grid;place-items:center}
+.svc-ico .icon{width:26px;height:26px}
 .svc p{color:var(--muted)}
 .svc-price{margin-top:4px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
 .svc--main{background:var(--accent);color:var(--on-accent);border:0;position:relative;overflow:hidden}
@@ -252,29 +254,59 @@ h3{font-size:clamp(22px,2.4vw,26px);line-height:1.2}
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-<!-- Ícones (Lucide, traço arredondado) -->
+<!-- Ícones desenhados no Figma ("My Pets Special — Biblioteca") e exportados em assets/figma/ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
-  <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
-  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
-  <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></symbol>
-  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></symbol>
-  <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></symbol>
-  <symbol id="i-cal" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol>
-  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></symbol>
-  <symbol id="i-nav" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></symbol>
-  <symbol id="i-ig" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></symbol>
-  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
-  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24" fill="none"><path d="M7.9 20C9.80858 20.979 12.0041 21.2442 14.0909 20.7478C16.1777 20.2513 18.0186 19.0258 19.2818 17.2922C20.545 15.5585 21.1474 13.4307 20.9806 11.2921C20.8137 9.1536 19.8886 7.14496 18.3718 5.62818C16.855 4.1114 14.8464 3.18624 12.7078 3.0194C10.5693 2.85257 8.44147 3.45503 6.70782 4.71823C4.97417 5.98143 3.74869 7.8223 3.25222 9.9091C2.75576 11.9959 3.02094 14.1914 4 16.1L2.4 21.6L7.9 20Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M8.6 12H8.61M12 12H12.01M15.4 12H15.41" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--gold)"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="none"><path d="M12 2.60001L14.8 8.40001L21.1 9.30001L16.5 13.7L17.6 20L12 17.1L6.39999 20L7.49999 13.7L2.89999 9.30001L9.19999 8.40001L12 2.60001Z" style="fill:var(--gold)"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none"><path d="M19.5 10C19.5 14.8 14.2 19.8 12.5 21.3C12.3581 21.4136 12.1818 21.4755 12 21.4755C11.8182 21.4755 11.6419 21.4136 11.5 21.3C9.8 19.8 4.5 14.8 4.5 10C4.5 8.01088 5.29018 6.10322 6.6967 4.6967C8.10322 3.29018 10.0109 2.5 12 2.5C13.9891 2.5 15.8968 3.29018 17.3033 4.6967C18.7098 6.10322 19.5 8.01088 19.5 10Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M14.6 9.99999C14.6 11.4359 13.4359 12.6 12 12.6C10.5641 12.6 9.39999 11.4359 9.39999 9.99999C9.39999 8.56405 10.5641 7.39999 12 7.39999C13.4359 7.39999 14.6 8.56405 14.6 9.99999Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--gold)"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none"><path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M12 7V12L15.2 14" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--gold)"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24" fill="none"><path d="M3 12.5H21V14C21 15.3261 20.4732 16.5979 19.5355 17.5355C18.5979 18.4732 17.3261 19 16 19H8C6.67392 19 5.40215 18.4732 4.46447 17.5355C3.52678 16.5979 3 15.3261 3 14V12.5Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M5.5 12.5V6.80001C5.49918 6.30814 5.65606 5.82896 5.94762 5.43282C6.23918 5.03668 6.65005 4.74444 7.11993 4.599C7.5898 4.45356 8.09393 4.46259 8.5583 4.62475C9.02266 4.78692 9.42281 5.09368 9.7 5.50001" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M7.5 19L6.5 21M16.5 19L17.5 21" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M14.9 8.2C14.9 9.13888 14.1389 9.9 13.2 9.9C12.2611 9.9 11.5 9.13888 11.5 8.2C11.5 7.26112 12.2611 6.5 13.2 6.5C14.1389 6.5 14.9 7.26112 14.9 8.2Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--gold)"/>
+<path d="M18.4 5.2C18.4 5.86274 17.8627 6.4 17.2 6.4C16.5373 6.4 16 5.86274 16 5.2C16 4.53726 16.5373 4 17.2 4C17.8627 4 18.4 4.53726 18.4 5.2Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--gold)"/>
+<path d="M18.7 9.60001C18.7 10.0971 18.297 10.5 17.8 10.5C17.3029 10.5 16.9 10.0971 16.9 9.60001C16.9 9.10296 17.3029 8.70001 17.8 8.70001C18.297 8.70001 18.7 9.10296 18.7 9.60001Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--gold)"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24" fill="none"><path d="M8.59999 6.49999C8.59999 7.93593 7.43593 9.09999 5.99999 9.09999C4.56405 9.09999 3.39999 7.93593 3.39999 6.49999C3.39999 5.06405 4.56405 3.89999 5.99999 3.89999C7.43593 3.89999 8.59999 5.06405 8.59999 6.49999Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M8.59999 17.5C8.59999 18.9359 7.43593 20.1 5.99999 20.1C4.56405 20.1 3.39999 18.9359 3.39999 17.5C3.39999 16.0641 4.56405 14.9 5.99999 14.9C7.43593 14.9 8.59999 16.0641 8.59999 17.5Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M8.29999 7.89999L19.5 17" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M8.29999 16.1L19.5 7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M19 2.20001V5.40001M17.4 3.80001H20.6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--gold)"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none"><path d="M12 3.20001C15.6 7.30001 18.2 10.4 18.2 13.6C18.2 15.2444 17.5468 16.8213 16.3841 17.9841C15.2213 19.1468 13.6443 19.8 12 19.8C10.3557 19.8 8.77867 19.1468 7.61594 17.9841C6.45322 16.8213 5.8 15.2444 5.8 13.6C5.8 10.4 8.4 7.30001 12 3.20001Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M9.39999 14.2C9.44316 14.8321 9.70723 15.4288 10.146 15.8859C10.5847 16.3429 11.1702 16.6311 11.8 16.7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--gold)"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24" fill="none"><path d="M14.8 4.20001L19.8 9.20001" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M13.3 5.70001L18.3 10.7L11.7 17.3C11.477 17.5238 11.2121 17.7013 10.9204 17.8224C10.6286 17.9436 10.3159 18.0059 10 18.0059C9.68413 18.0059 9.37136 17.9436 9.07964 17.8224C8.78791 17.7013 8.52297 17.5238 8.3 17.3L6.7 15.7C6.47626 15.477 6.29873 15.2121 6.1776 14.9204C6.05646 14.6287 5.99411 14.3159 5.99411 14C5.99411 13.6841 6.05646 13.3714 6.1776 13.0796C6.29873 12.7879 6.47626 12.523 6.7 12.3L13.3 5.70001Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M4.99999 17.2C3.99999 18.4 3.39999 19.3 3.39999 20C3.39999 20.4244 3.56856 20.8313 3.86862 21.1314C4.16868 21.4314 4.57565 21.6 4.99999 21.6C5.42434 21.6 5.83131 21.4314 6.13136 21.1314C6.43142 20.8313 6.59999 20.4244 6.59999 20C6.59999 19.3 5.99999 18.4 4.99999 17.2Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--gold)"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none"><path d="M7 5H17C18.933 5 20.5 6.567 20.5 8.5V17C20.5 18.933 18.933 20.5 17 20.5H7C5.067 20.5 3.5 18.933 3.5 17V8.5C3.5 6.567 5.067 5 7 5Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M8 3V7M16 3V7M3.5 10H20.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M12 18.2C12 18.2 8.9 16.4 8.9 14.5C8.85897 14.1102 8.96244 13.7189 9.19078 13.4003C9.41913 13.0818 9.75647 12.8581 10.1388 12.7718C10.5211 12.6854 10.9218 12.7425 11.2649 12.932C11.608 13.1215 11.8696 13.4304 12 13.8C12.1304 13.4304 12.392 13.1215 12.7351 12.932C13.0782 12.7425 13.4789 12.6854 13.8612 12.7718C14.2435 12.8581 14.5809 13.0818 14.8092 13.4003C15.0376 13.7189 15.141 14.1102 15.1 14.5C15.1 16.4 12 18.2 12 18.2Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--gold)"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24" fill="none"><path d="M19.5 13.5C20.9 12.1 22 10.5 22 8.5C22 7.17392 21.4732 5.90215 20.5355 4.96447C19.5979 4.02678 18.3261 3.5 17 3.5C15.4 3.5 14.3 4 13 5.3C11.7 4 10.6 3.5 9 3.5C7.67392 3.5 6.40215 4.02678 5.46447 4.96447C4.52678 5.90215 4 7.17392 4 8.5C4 10.5 5.1 12.1 6.5 13.5L13 20L19.5 13.5Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M10 10.5H16M13 7.5V13.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--gold)"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none"><path d="M20.3 11.2C20.4309 13.0505 19.9528 14.8929 18.9387 16.4462C17.9246 17.9996 16.4301 19.1785 14.6834 19.8032C12.9367 20.4279 11.0336 20.4639 9.26441 19.906C7.49526 19.348 5.95722 18.2265 4.88496 16.7127C3.8127 15.199 3.2651 13.376 3.32571 11.5219C3.38631 9.66782 4.0518 7.88448 5.22063 6.44396C6.38946 5.00344 7.99745 3.98484 9.79927 3.54357C11.6011 3.10231 13.4978 3.26261 15.2 4.00001" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M8.60001 11.4L11.6 14.4L20.5 5.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M19.2 1.79999V4.39999M17.9 3.09999H20.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--gold)"/></symbol>
+  <symbol id="i-nav" viewBox="0 0 24 24" fill="none"><path d="M3.5 10.8L20.5 3.5L13.2 20.5L11.2 13.1L3.5 10.8Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24" fill="none"><path d="M8.5 3H15.5C18.5376 3 21 5.46243 21 8.5V15.5C21 18.5376 18.5376 21 15.5 21H8.5C5.46243 21 3 18.5376 3 15.5V8.5C3 5.46243 5.46243 3 8.5 3Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M17.3 6.70001H17.31" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--gold)"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24" fill="none"><path d="M14.5 4.5H9.5L7.3 7.2H5C4.46957 7.2 3.96086 7.41071 3.58579 7.78579C3.21071 8.16086 3 8.66957 3 9.2V17.5C3 18.0304 3.21071 18.5391 3.58579 18.9142C3.96086 19.2893 4.46957 19.5 5 19.5H19C19.5304 19.5 20.0391 19.2893 20.4142 18.9142C20.7893 18.5391 21 18.0304 21 17.5V9.2C21 8.66957 20.7893 8.16086 20.4142 7.78579C20.0391 7.41071 19.5304 7.2 19 7.2H16.7L14.5 4.5Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M15.1 13C15.1 14.7121 13.7121 16.1 12 16.1C10.2879 16.1 8.89999 14.7121 8.89999 13C8.89999 11.2879 10.2879 9.89999 12 9.89999C13.7121 9.89999 15.1 11.2879 15.1 13Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--gold)"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24" fill="none"><path d="M18 13.5V19C18 19.5304 17.7893 20.0391 17.4142 20.4142C17.0391 20.7893 16.5304 21 16 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V8C3 7.46957 3.21071 6.96086 3.58579 6.58579C3.96086 6.21071 4.46957 6 5 6H10.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M10.5 13.5L21 3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M15 3H21V9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--gold)"/></symbol>
+  <symbol id="i-pata" viewBox="0 0 24 24" fill="none"><path d="M12 11.6C9.39999 11.6 6.89999 14.6 6.89999 16.8C6.89999 18.3 8.09999 19.2 9.59999 19.2C10.5 19.2 11.2 18.8 12 18.8C12.8 18.8 13.5 19.2 14.4 19.2C15.9 19.2 17.1 18.3 17.1 16.8C17.1 14.6 14.6 11.6 12 11.6Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M8.10001 9.60002C8.10001 10.5389 7.3389 11.3 6.40001 11.3C5.46113 11.3 4.70001 10.5389 4.70001 9.60002C4.70001 8.66114 5.46113 7.90002 6.40001 7.90002C7.3389 7.90002 8.10001 8.66114 8.10001 9.60002Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--gold)"/>
+<path d="M11.6 5.90001C11.6 6.8389 10.8389 7.60001 9.90001 7.60001C8.96113 7.60001 8.20001 6.8389 8.20001 5.90001C8.20001 4.96113 8.96113 4.20001 9.90001 4.20001C10.8389 4.20001 11.6 4.96113 11.6 5.90001Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--gold)"/>
+<path d="M15.8 5.90001C15.8 6.8389 15.0389 7.60001 14.1 7.60001C13.1611 7.60001 12.4 6.8389 12.4 5.90001C12.4 4.96113 13.1611 4.20001 14.1 4.20001C15.0389 4.20001 15.8 4.96113 15.8 5.90001Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--gold)"/>
+<path d="M19.3 9.60002C19.3 10.5389 18.5389 11.3 17.6 11.3C16.6611 11.3 15.9 10.5389 15.9 9.60002C15.9 8.66114 16.6611 7.90002 17.6 7.90002C18.5389 7.90002 19.3 8.66114 19.3 9.60002Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--gold)"/></symbol>
 </svg>
 
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#conteudo">
-      <span class="brand-mark" aria-hidden="true">M</span>
+      <img class="brand-mark" src="assets/figma/marca.svg" width="40" height="40" alt="">
       <span class="brand-name">My Pets Special<small>Banho e tosa</small></span>
     </a>
     <nav class="nav" aria-label="Seções">
@@ -484,7 +516,7 @@ h3{font-size:clamp(22px,2.4vw,26px);line-height:1.2}
   <section class="sec" style="padding-top:0" aria-labelledby="final-t">
     <div class="wrap">
       <div class="final">
-        <svg class="final-deco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-heart"/></svg>
+        <svg class="final-deco" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#i-pata"/></svg>
         <h2 id="final-t">Marque o próximo banho do seu pet</h2>
         <p>Mande uma mensagem com o nome, a raça e o serviço. A gente responde com o horário disponível.</p>
         <a class="btn" href="https://wa.me/5519984212417?text=Ol%C3%A1!%20Vi%20o%20site%20da%20My%20Pets%20Special%20-%20Banho%20e%20Tosa%20e%20quero%20agendar%20um%20hor%C3%A1rio%20para%20o%20meu%20pet." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-msg"/></svg>Agendar pelo WhatsApp</a>
