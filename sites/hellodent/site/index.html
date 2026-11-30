@@ -57,9 +57,8 @@ ul{list-style:none}
 .skip:focus{left:12px}
 .wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
 section{background:var(--bg);color:var(--fg);position:relative}
-@media (min-width:861px){html.fx section[data-theme]{background:transparent}}
+
 .sec{padding-block:var(--section)}
-.trat{overflow:hidden}
 html{overflow-x:clip}
 
 /* type */
@@ -161,30 +160,39 @@ html{overflow-x:clip}
 .ilu{position:absolute;right:10px;top:10px;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;background:rgba(11,11,12,.55);color:#e8e1d4;padding:4px 8px;border-radius:3px}
 
 
-/* tratamentos — painéis editoriais */
-.track{display:flex;gap:16px}
-.panel{position:relative;flex:none;width:min(380px,27vw);aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--noite);color:var(--creme);isolation:isolate}
-.panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease);z-index:-2}
-.panel::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,11,12,0) 30%,rgba(11,11,12,.55) 58%,rgba(11,11,12,.92) 100%)}
-.panel--tex::after{background:linear-gradient(180deg,rgba(11,11,12,.15) 0%,rgba(11,11,12,.6) 50%,rgba(11,11,12,.94) 100%)}
-.panel:hover img{transform:scale(1.05)}
-.panel .ilu{left:12px;right:auto}
-.panel-body{position:absolute;left:0;right:0;bottom:0;padding:26px 24px 26px;display:grid;gap:10px}
-.panel-n{font-family:var(--f-mono);font-size:12px;letter-spacing:.16em;color:var(--luz)}
-.panel-t{font-family:var(--f-display);font-weight:800;font-size:clamp(24px,2.1vw,30px);letter-spacing:-.03em;line-height:1.05}
-.panel p{font-size:15px;line-height:1.5;color:#d6cfc2;max-width:32ch}
-.panel .tag{justify-self:start;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:var(--r-pill);background:var(--luz);color:var(--noite)}
-.panel .more{justify-self:start;color:var(--luz);font-weight:600;font-size:15px;margin-top:4px}
-.panel--hero{outline:2px solid var(--luz);outline-offset:-2px}
-.swipe{display:none;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-top:16px}
-@media (max-width:1080px){
-  .trat-viewport .wrap{padding-right:0}
-  .track{overflow-x:auto;scroll-snap-type:x mandatory;padding-right:var(--gutter);scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .track::-webkit-scrollbar{display:none}
-  .panel{width:min(78vw,360px);scroll-snap-align:start}
-  .swipe{display:block}
+/* tratamentos — lista editorial com imagem fixa */
+.trat{overflow:visible}
+.trat-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);margin-top:56px;align-items:start}
+.trat-list{list-style:none;border-top:1px solid var(--line)}
+.trat-row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:18px;align-items:start;padding:26px 0;border-bottom:1px solid var(--line);cursor:pointer;outline-offset:6px}
+.trat-n{font-family:var(--f-mono);font-size:13px;letter-spacing:.14em;color:var(--soft);padding-top:12px}
+.trat-name{font-family:var(--f-display);font-weight:800;font-size:clamp(28px,3.2vw,46px);letter-spacing:-.035em;line-height:1;color:color-mix(in oklab,var(--fg) 38%,transparent);transition:color .35s,transform .45s var(--ease)}
+.trat-txt p{max-width:46ch;color:var(--soft);margin-top:10px;font-size:16px;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s var(--ease),opacity .4s}
+.trat-who{display:inline-block;margin-top:12px;font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:var(--r-pill);background:var(--luz);color:var(--noite);opacity:0;transition:opacity .4s}
+.trat-row.is-on .trat-name,.trat-row:hover .trat-name{color:var(--fg);transform:translateX(6px)}
+.trat-row.is-on .trat-n{color:var(--fg)}
+.trat-row.is-on .trat-txt p{max-height:120px;opacity:1}
+.trat-row.is-on .trat-who{opacity:1}
+.trat-thumb{display:none;width:76px;height:96px;object-fit:cover;border-radius:6px;background:#060606}
+.trat-media{position:sticky;top:110px;display:grid}
+.trat-m{grid-area:1/1;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#060606;opacity:0;transform:scale(.98);transition:opacity .5s,transform .7s var(--ease);position:relative}
+.trat-m.is-on{opacity:1;transform:none}
+.trat-m img{width:100%;height:100%;object-fit:cover}
+.trat-m figcaption{position:absolute;left:12px;top:12px;font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;background:rgba(11,11,12,.6);color:#e8e1d4;padding:5px 8px;border-radius:3px}
+.trat-m--txt{display:flex;flex-direction:column;justify-content:flex-end;padding:32px;color:var(--creme);background:radial-gradient(120% 80% at 50% 0%,#1c1a12 0%,#060606 60%)}
+.trat-big{font-family:var(--f-display);font-weight:800;font-size:clamp(120px,14vw,200px);line-height:.8;letter-spacing:-.06em;color:var(--luz)}
+.trat-mt{font-family:var(--f-display);font-weight:800;font-size:32px;letter-spacing:-.03em;margin-top:18px}
+.trat-ms{color:#bdb6a9;margin-top:8px;font-size:15px}
+.trat-cta{grid-area:2/1;justify-self:start;margin-top:18px}
+@media (max-width:860px){
+  .trat-grid{grid-template-columns:1fr}
+  .trat-media{display:none}
+  .trat-row{grid-template-columns:44px minmax(0,1fr) auto;padding:22px 0}
+  .trat-thumb{display:block}
+  .trat-name{color:var(--fg);font-size:26px}
+  .trat-txt p{max-height:none;opacity:1;font-size:15px}
+  .trat-who{opacity:1}
 }
-
 
 /* cena cinematográfica */
 .cena{height:420vh;background:#060606}
@@ -222,6 +230,7 @@ html:not(.fx) .beat{position:relative;opacity:1;transform:none}
 .opt .n{font-family:var(--f-mono);font-size:12px;color:var(--luz);flex:none}
 .resp{position:sticky;top:110px;border-radius:var(--r-card);overflow:hidden;background:var(--card);border:1px solid var(--line)}
 .resp-img{aspect-ratio:4/3;overflow:hidden;position:relative}
+.resp-img{background:#060606}
 .resp-img img{width:100%;height:100%;object-fit:cover;transition:opacity .4s}
 .resp-body{padding:26px;display:grid;gap:14px}
 .resp-body .h3{color:var(--creme)}
@@ -451,68 +460,48 @@ html.js .zap.is-on{opacity:1;transform:none;pointer-events:auto}
       <p class="lead">Da reposição de um dente ao alinhamento da mordida. Você chega, conta o que incomoda e sai sabendo exatamente o que fazer.</p>
     </div>
   </div>
-  <div class="trat-viewport">
-    <div class="wrap">
-      <div class="track">
-        <article class="panel panel--hero">
-          <img src="assets/img/implante.jpg" width="1280" height="720" loading="lazy" alt="Implante dentário de titânio com coroa sobre bancada de mármore" style="object-position:30% 50%">
-          <span class="ilu">Imagem ilustrativa</span>
-          <div class="panel-body">
-            <span class="tag">Carro-chefe</span>
-            <span class="panel-n">01</span>
-            <h3 class="panel-t">Implantes</h3>
-            <p>Um pino de titânio no lugar da raiz e uma coroa por cima: o dente volta a ser fixo.</p>
-            <a class="more link-u" href="#seu-caso">Ver se é o meu caso <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-        <article class="panel panel--tex">
-          <img src="assets/img/tex-madeira.jpg" width="500" height="1060" loading="lazy" alt="">
-          <span class="ilu">Foto real · painel ripado</span>
-          <div class="panel-body">
-            <span class="panel-n">02</span>
-            <h3 class="panel-t">Protocolo</h3>
-            <p>Prótese fixa sobre implantes para quem perdeu todos os dentes de uma arcada. Adeus à dentadura que solta.</p>
-          </div>
-        </article>
-        <article class="panel">
-          <img src="assets/img/ortodontia.jpg" width="1280" height="720" loading="lazy" alt="Sorriso em close com dentes alinhados" style="object-position:45% 50%">
-          <span class="ilu">Imagem ilustrativa</span>
-          <div class="panel-body">
-            <span class="panel-n">03</span>
-            <h3 class="panel-t">Ortodontia</h3>
-            <p>Aparelho para alinhar os dentes e acertar a mordida, com acompanhamento em cada manutenção.</p>
-          </div>
-        </article>
-        <article class="panel panel--tex">
-          <img src="assets/img/tex-marmore.jpg" width="780" height="780" loading="lazy" alt="">
-          <span class="ilu">Foto real · mármore</span>
-          <div class="panel-body">
-            <span class="panel-n">04</span>
-            <h3 class="panel-t">Próteses</h3>
-            <p>Fixas ou removíveis, feitas para encaixar bem e devolver o conforto de mastigar e falar.</p>
-          </div>
-        </article>
-        <article class="panel">
-          <img src="assets/img/sala-cadeira.jpg" width="628" height="600" loading="lazy" alt="Cadeira odontológica creme na sala de atendimento da HelloDent">
-          <span class="ilu">Foto real · atendimento</span>
-          <div class="panel-body">
-            <span class="panel-n">05</span>
-            <h3 class="panel-t">Coroas e restaurações</h3>
-            <p>Dente quebrado, desgastado ou com restauração antiga: forma e cor de volta, com naturalidade.</p>
-          </div>
-        </article>
-        <article class="panel">
-          <img src="assets/img/estetica.jpg" width="1280" height="720" loading="lazy" alt="Mulher de cerca de 40 anos rindo naturalmente" style="object-position:55% 30%">
-          <span class="ilu">Imagem ilustrativa</span>
-          <div class="panel-body">
-            <span class="panel-n">06</span>
-            <h3 class="panel-t">Estética do sorriso</h3>
-            <p>Ajustes de forma e cor para um sorriso que você queira mostrar — sem cara de artificial.</p>
-          </div>
-        </article>
+  <div class="wrap trat-grid">
+      <ol class="trat-list">
+        <li class="trat-row is-on" data-i="0" tabindex="0">
+          <span class="trat-n">01</span>
+          <div class="trat-txt"><h3 class="trat-name">Implantes</h3><p>Um dente fixo no lugar do que foi perdido — parafuso, conector e coroa.</p><span class="trat-who">Para quem: Perdeu um dente</span></div>
+          <img class="trat-thumb" src="assets/img/trat-implante.jpg" alt="" loading="lazy" style="object-position:50% 50%">
+        </li>
+        <li class="trat-row" data-i="1" tabindex="0">
+          <span class="trat-n">02</span>
+          <div class="trat-txt"><h3 class="trat-name">Protocolo</h3><p>Uma arcada inteira de dentes fixos, presa sobre implantes.</p><span class="trat-who">Para quem: Usa dentadura ou perdeu todos os dentes</span></div>
+          
+        </li>
+        <li class="trat-row" data-i="2" tabindex="0">
+          <span class="trat-n">03</span>
+          <div class="trat-txt"><h3 class="trat-name">Ortodontia</h3><p>Aparelho para alinhar os dentes e acertar a mordida, com manutenção acompanhada.</p><span class="trat-who">Para quem: Dentes tortos ou mordida desalinhada</span></div>
+          <img class="trat-thumb" src="assets/img/ortodontia.jpg" alt="" loading="lazy" style="object-position:45% 50%">
+        </li>
+        <li class="trat-row" data-i="3" tabindex="0">
+          <span class="trat-n">04</span>
+          <div class="trat-txt"><h3 class="trat-name">Próteses</h3><p>Fixas ou removíveis, feitas sob medida para encaixar bem.</p><span class="trat-who">Para quem: Precisa repor vários dentes</span></div>
+          
+        </li>
+        <li class="trat-row" data-i="4" tabindex="0">
+          <span class="trat-n">05</span>
+          <div class="trat-txt"><h3 class="trat-name">Coroas e restaurações</h3><p>Forma e cor de volta ao dente quebrado, desgastado ou com restauração antiga.</p><span class="trat-who">Para quem: Dente quebrado ou desgastado</span></div>
+          <img class="trat-thumb" src="assets/img/trat-coroa.jpg" alt="" loading="lazy" style="object-position:50% 50%">
+        </li>
+        <li class="trat-row" data-i="5" tabindex="0">
+          <span class="trat-n">06</span>
+          <div class="trat-txt"><h3 class="trat-name">Estética do sorriso</h3><p>Ajustes de forma e cor para um sorriso harmônico, sem cara de artificial.</p><span class="trat-who">Para quem: Quer um sorriso mais harmônico</span></div>
+          <img class="trat-thumb" src="assets/img/estetica.jpg" alt="" loading="lazy" style="object-position:58% 30%">
+        </li>
+      </ol>
+      <div class="trat-media" aria-hidden="false">
+        <figure class="trat-m is-on" data-i="0"><img src="assets/img/trat-implante.jpg" alt="Implante dentário montado: parafuso de titânio, conector e coroa de cerâmica" loading="lazy" style="object-position:50% 50%"><figcaption>Ilustração do implante</figcaption></figure>
+        <figure class="trat-m trat-m--txt" data-i="1" aria-hidden="true"><span class="trat-big">02</span><span class="trat-mt">Protocolo</span><span class="trat-ms">Planejado sob medida na sua avaliação.</span></figure>
+        <figure class="trat-m" data-i="2"><img src="assets/img/ortodontia.jpg" alt="Sorriso em close com dentes alinhados" loading="lazy" style="object-position:45% 50%"><figcaption>Imagem ilustrativa</figcaption></figure>
+        <figure class="trat-m trat-m--txt" data-i="3" aria-hidden="true"><span class="trat-big">04</span><span class="trat-mt">Próteses</span><span class="trat-ms">Planejado sob medida na sua avaliação.</span></figure>
+        <figure class="trat-m" data-i="4"><img src="assets/img/trat-coroa.jpg" alt="Coroa dentária de cerâmica" loading="lazy" style="object-position:50% 50%"><figcaption>Ilustração da coroa</figcaption></figure>
+        <figure class="trat-m" data-i="5"><img src="assets/img/estetica.jpg" alt="Mulher de cerca de 40 anos sorrindo naturalmente" loading="lazy" style="object-position:58% 30%"><figcaption>Imagem ilustrativa</figcaption></figure>
+        <a class="btn trat-cta" data-mag href="#seu-caso">Ver qual é o meu caso <span class="arr" aria-hidden="true">→</span></a>
       </div>
-      <p class="swipe" aria-hidden="true">Deslize para ver os tratamentos →</p>
-    </div>
   </div>
 </section>
 
@@ -534,7 +523,7 @@ html.js .zap.is-on{opacity:1;transform:none;pointer-events:auto}
         </div>
       </div>
       <div class="resp" aria-live="polite">
-        <div class="resp-img" data-cursor="ver"><img id="resp-img" src="assets/img/implante.jpg" width="1280" height="720" loading="lazy" alt=""><span class="ilu">Imagem ilustrativa</span></div>
+        <div class="resp-img" data-cursor="ver"><img id="resp-img" src="assets/img/trat-implante.jpg" width="1280" height="720" loading="lazy" alt=""><span class="ilu">Imagem ilustrativa</span></div>
         <div class="resp-body">
           <p class="label" id="resp-k">Caminho provável</p>
           <h3 class="h3" id="resp-t">Implante unitário</h3>
@@ -654,11 +643,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const WA = 'https://wa.me/5519993183228?text=';
   // ---------- Qual é o seu caso? ----------
   const casos = [
-    {t:'Implante unitário', img:'implante', p:'Um implante com coroa substitui o dente perdido sem mexer nos vizinhos. Na avaliação a gente confirma se é o melhor caminho para você.', m:'perdi um dente'},
-    {t:'Implantes múltiplos ou ponte sobre implantes', img:'implante', p:'Quando faltam vários dentes, poucos implantes podem segurar uma prótese fixa. O plano certo depende do seu exame.', m:'perdi vários dentes'},
+    {t:'Implante unitário', img:'trat-implante', p:'Um implante com coroa substitui o dente perdido sem mexer nos vizinhos. Na avaliação a gente confirma se é o melhor caminho para você.', m:'perdi um dente'},
+    {t:'Implantes múltiplos ou ponte sobre implantes', img:'trat-implante', p:'Quando faltam vários dentes, poucos implantes podem segurar uma prótese fixa. O plano certo depende do seu exame.', m:'perdi vários dentes'},
     {t:'Protocolo', img:'implante', p:'Prótese fixa sobre implantes no lugar da dentadura: firme para comer, falar e sorrir. É a especialidade da casa.', m:'uso dentadura e ela solta'},
     {t:'Ortodontia', img:'ortodontia', p:'Aparelho para alinhar os dentes e acertar a mordida, com manutenção acompanhada de perto.', m:'quero alinhar os dentes'},
-    {t:'Coroa ou restauração', img:'estetica', p:'Dente quebrado ou desgastado costuma voltar à forma e à cor com coroa ou restauração. A avaliação mostra qual.', m:'tenho um dente quebrado ou desgastado'},
+    {t:'Coroa ou restauração', img:'trat-coroa', p:'Dente quebrado ou desgastado costuma voltar à forma e à cor com coroa ou restauração. A avaliação mostra qual.', m:'tenho um dente quebrado ou desgastado'},
     {t:'Avaliação completa', img:'paciente-mulher', p:'Sem diagnóstico pronto? Tudo bem. A primeira conversa serve exatamente para isso — com calma e sem compromisso.', m:'não sei bem o que preciso e quero uma avaliação'}
   ];
   const opts=[...document.querySelectorAll('.opt')];
@@ -681,20 +670,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const onScroll=()=>{top.classList.toggle('is-solid',scrollY>40);zap.classList.toggle('is-on',scrollY>innerHeight*0.8);};
   addEventListener('scroll',onScroll,{passive:true}); onScroll();
 
+  // ---------- tratamentos: linha ativa troca a imagem fixa ----------
+  (()=>{
+    const rows=[...document.querySelectorAll('.trat-row')], ms=[...document.querySelectorAll('.trat-m')];
+    const on=i=>{rows.forEach(r=>r.classList.toggle('is-on',+r.dataset.i===i)); ms.forEach(m=>m.classList.toggle('is-on',+m.dataset.i===i));};
+    rows.forEach(r=>{const i=+r.dataset.i; r.addEventListener('mouseenter',()=>on(i)); r.addEventListener('focus',()=>on(i)); r.addEventListener('click',()=>on(i));});
+    if(matchMedia('(min-width: 861px)').matches){
+      const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) on(+e.target.dataset.i); }),{rootMargin:'-45% 0px -45% 0px'});
+      rows.forEach(r=>io.observe(r));
+    }
+  })();
+
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduce||!window.gsap) return;
   gsap.registerPlugin(ScrollTrigger);
   document.documentElement.classList.add('fx');
-
-  // ---------- tratamentos fixados com rolagem horizontal ----------
-  ScrollTrigger.matchMedia({
-    '(min-width: 1081px)':function(){
-      const track=document.querySelector('.track');
-      const dist=()=>Math.max(0,track.scrollWidth-track.clientWidth);
-      const tw=gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'.trat',start:'top top',end:()=>'+='+dist(),pin:true,scrub:.8,invalidateOnRefresh:true,anticipatePin:1}});
-      return ()=>{tw.scrollTrigger&&tw.scrollTrigger.kill();tw.kill();gsap.set(track,{clearProps:'transform'});};
-    }
-  });
 
   // ---------- cores entre seções (pelo que está no meio da tela) ----------
   const colors={noite:'#0b0b0c',creme:'#f4f0e8',luz:'#f3d23b'};
