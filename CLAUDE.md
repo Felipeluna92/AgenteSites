@@ -15,6 +15,11 @@ completos, de nível premiado, do briefing ao deploy.
   Lighthouse rodados de verdade.
 - Responda em português do Brasil.
 
+## Contexto salvo
+
+Antes de continuar qualquer trabalho, leia `docs/CONTEXTO.md`: estado dos clientes (HelloDent,
+My Pets Special), links das prévias e do Figma, preferências do usuário e pendências.
+
 ## Direção de marca
 
 Todo site novo começa por `/direcao-de-marca <nicho>`: "vamos construir isso como uma marca, não
